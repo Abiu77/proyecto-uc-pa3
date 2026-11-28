@@ -1,19 +1,52 @@
-# Plataforma Académica – Universidad Tecnológica XYZ
+# 🎓 Plataforma Académica – Universidad Tecnológica XYZ
 
-Backend basado en **microservicios** que expone servicios RESTful para la gestión de **estudiantes** y **cursos**. Cada microservicio es independiente: tiene su propio servidor, su propia base de datos y se puede desplegar por separado.
+## Producto Académico 3
 
-## Tecnologías
+| | |
+|---|---|
+| **Universidad** | Universidad Continental |
+| **Curso** | Desarrollo de aplicaciones Web |
+| **Docente** | Christian Alonso Vega Cervantes |
+| **Estudiante** | Eli Abiu Condori Quispe |
+| **Tipo de producto** | Proyecto |
+| **Fecha de entrega** | 29 de noviembre de 2026 |
 
-- Node.js y Express.js
-- PostgreSQL
-- Jest y Supertest (pruebas automatizadas)
-- Git y GitHub
-- Visual Studio Code
+---
 
-## Arquitectura
+## 📌 Descripción
+
+Backend basado en **microservicios** que expone servicios **RESTful** para la gestión de **estudiantes** y **cursos** de la Universidad Tecnológica XYZ.
+
+Cada microservicio es independiente: tiene su propio servidor, su propia base de datos y se puede desplegar por separado, lo que permite escalabilidad y mantenimiento por componente.
+
+## 📑 Contenido
+
+1. [Tecnologías](#-tecnologías)
+2. [Arquitectura](#-arquitectura)
+3. [Requisitos previos](#-requisitos-previos)
+4. [Pasos para ejecutar el proyecto](#-pasos-para-ejecutar-el-proyecto)
+5. [Pruebas automatizadas](#-pruebas-automatizadas)
+6. [Endpoints](#-endpoints)
+7. [Modelo de datos](#-modelo-de-datos)
+8. [Solución de problemas](#-solución-de-problemas)
+9. [Control de versiones](#-control-de-versiones)
+10. [Autor](#-autor)
+
+## 🛠️ Tecnologías
+
+| Tecnología | Uso |
+|---|---|
+| Node.js | Entorno de ejecución |
+| Express.js | Framework para la API REST |
+| PostgreSQL | Base de datos relacional |
+| Jest y Supertest | Pruebas automatizadas |
+| Git y GitHub | Control de versiones |
+| Visual Studio Code | Editor de código |
+
+## 🏗️ Arquitectura
 
 ```
-proyecto-xyz/
+proyecto-uc-pa3/
 ├── estudiantes-service/     → puerto 3001 · BD: estudiantes_db
 │   ├── src/
 │   │   ├── app.js
@@ -26,7 +59,7 @@ proyecto-xyz/
 │   ├── sql/init.sql
 │   └── package.json
 ├── cursos-service/          → puerto 3002 · BD: cursos_db
-│   └── src/
+│   ├── src/
 │   │   ├── app.js
 │   │   ├── server.js
 │   │   ├── db.js
@@ -45,7 +78,13 @@ proyecto-xyz/
 | Estudiantes | 3001 | `estudiantes_db` | `/api/v1/estudiantes` |
 | Cursos | 3002 | `cursos_db` | `/api/v1/cursos` |
 
-## Requisitos previos
+Cada servicio sigue una arquitectura por capas:
+
+- **routes**: define las rutas HTTP.
+- **controllers**: valida los datos y arma las respuestas.
+- **repositories**: ejecuta las consultas SQL a la base de datos.
+
+## ✅ Requisitos previos
 
 Instala lo siguiente antes de empezar:
 
@@ -54,13 +93,22 @@ Instala lo siguiente antes de empezar:
 - [Git](https://git-scm.com/)
 - (Opcional) [Postman](https://www.postman.com/) para probar los endpoints
 
+Verifica las versiones instaladas:
 
-## Pasos para ejecutar el proyecto
+```bash
+node -v
+npm -v
+psql --version
+git --version
+```
+
+## 🚀 Pasos para ejecutar el proyecto
 
 ### 1. Clonar el repositorio
 
 ```bash
 git clone https://github.com/Abiu77/proyecto-uc-pa3.git
+cd proyecto-uc-pa3
 ```
 
 ### 2. Crear las bases de datos
@@ -72,7 +120,7 @@ psql -U postgres -c "CREATE DATABASE estudiantes_db;"
 psql -U postgres -c "CREATE DATABASE cursos_db;"
 ```
 
-Crea las tablas en cada base de datos usando el script SQL de cada servicio:
+Crea las tablas en cada base de datos con el script SQL de cada servicio:
 
 ```bash
 psql -U postgres -d estudiantes_db -f estudiantes-service/sql/init.sql
@@ -90,7 +138,7 @@ PORT=3001
 DB_HOST=localhost
 DB_PORT=5432
 DB_USER=postgres
-DB_PASSWORD=
+DB_PASSWORD=tu_contraseña
 DB_NAME=estudiantes_db
 ```
 
@@ -101,9 +149,11 @@ PORT=3002
 DB_HOST=localhost
 DB_PORT=5432
 DB_USER=postgres
-DB_PASSWORD=
+DB_PASSWORD=tu_contraseña
 DB_NAME=cursos_db
 ```
+
+> ⚠️ Reemplaza `tu_contraseña` por la contraseña de tu usuario de PostgreSQL. Los archivos `.env` no se suben a GitHub porque están en el `.gitignore`.
 
 ### 4. Instalar dependencias
 
@@ -153,7 +203,42 @@ Ambos deben responder:
 { "status": "ok" }
 ```
 
-## Endpoints
+## 🧪 Pruebas automatizadas
+
+Las pruebas usan **Jest** y **Supertest**. Cada prueba vacía las tablas antes de ejecutarse (`TRUNCATE`), por lo que **no deben correrse contra tus datos reales**. Crea bases de datos exclusivas para pruebas:
+
+```bash
+psql -U postgres -c "CREATE DATABASE estudiantes_test_db;"
+psql -U postgres -c "CREATE DATABASE cursos_test_db;"
+psql -U postgres -d estudiantes_test_db -f estudiantes-service/sql/init.sql
+psql -U postgres -d cursos_test_db -f cursos-service/sql/init.sql
+```
+
+Ejecuta las pruebas indicando la base de datos de prueba.
+
+**Linux / macOS / Git Bash**
+
+```bash
+cd estudiantes-service
+DB_NAME=estudiantes_test_db npm test
+
+cd ../cursos-service
+DB_NAME=cursos_test_db npm test
+```
+
+**Windows (PowerShell)**
+
+```powershell
+cd estudiantes-service
+$env:DB_NAME="estudiantes_test_db"; npm test
+
+cd ../cursos-service
+$env:DB_NAME="cursos_test_db"; npm test
+```
+
+Las pruebas cubren: registrar, listar, consultar, actualizar y eliminar, además de los casos de error (datos incompletos y recurso no encontrado).
+
+## 📡 Endpoints
 
 ### Microservicio de Estudiantes (`http://localhost:3001`)
 
@@ -179,6 +264,19 @@ curl -X POST http://localhost:3001/api/v1/estudiantes \
   }'
 ```
 
+**Respuesta (201 Created)**
+
+```json
+{
+  "id": 1,
+  "codigo": "U2024001",
+  "nombres": "Ana",
+  "apellidos": "Pérez",
+  "correo": "ana@xyz.edu",
+  "carrera": "Ingeniería de Sistemas"
+}
+```
+
 ### Microservicio de Cursos (`http://localhost:3002`)
 
 | Método | Ruta | Descripción |
@@ -202,7 +300,31 @@ curl -X POST http://localhost:3002/api/v1/cursos \
   }'
 ```
 
-## Modelo de datos
+**Respuesta (201 Created)**
+
+```json
+{
+  "id": 1,
+  "codigo": "CS101",
+  "nombre": "Programación I",
+  "creditos": 4,
+  "docente": "Dr. Juan Ramírez"
+}
+```
+
+### Códigos de respuesta
+
+| Código | Significado |
+|---|---|
+| 200 | Operación exitosa |
+| 201 | Recurso creado |
+| 204 | Recurso eliminado |
+| 400 | Datos incompletos o inválidos |
+| 404 | Recurso no encontrado |
+| 409 | Código o correo duplicado |
+| 500 | Error interno del servidor |
+
+## 🗄️ Modelo de datos
 
 **estudiantes**
 
@@ -225,10 +347,32 @@ curl -X POST http://localhost:3002/api/v1/cursos \
 | creditos | INT | Obligatorio, mayor que 0 |
 | docente | VARCHAR(150) | Obligatorio |
 
+## 🔧 Solución de problemas
 
-## Autor
+| Problema | Solución |
+|---|---|
+| `password authentication failed` | Revisa `DB_USER` y `DB_PASSWORD` en el `.env`. |
+| `database "..." does not exist` | Crea la base de datos (paso 2). |
+| `relation "estudiantes" does not exist` | Ejecuta el script `sql/init.sql` (paso 2). |
+| `EADDRINUSE` (puerto ocupado) | Cambia `PORT` en el `.env` o cierra el proceso que usa ese puerto. |
+| `psql` no se reconoce como comando | Agrega la carpeta `bin` de PostgreSQL al `PATH` del sistema. |
+| `Cannot find module` | Ejecuta `npm install` dentro de la carpeta del servicio. |
 
-- Eli Abiu Condori Quispe
+## 🌿 Control de versiones
 
-**Curso:** *Desarrollo de aplicaciones Web* · **Docente:** *CHRISTIAN ALONSO VEGA CERVANTES*
+El repositorio usa Git con el siguiente flujo:
+
+- `main`: versión estable.
+- `develop`: integración de cambios.
+- `feature/*`: ramas por funcionalidad (por ejemplo `feature/estudiantes`, `feature/cursos`).
+
+Los commits usan prefijos: `feat:`, `fix:`, `test:`, `docs:`.
+
+## 👤 Autor
+
+**Eli Abiu Condori Quispe**
+GitHub: [@Abiu77](https://github.com/Abiu77)
+
+**Curso:** Desarrollo de aplicaciones Web
+**Docente:** Christian Alonso Vega Cervantes
 **Universidad Continental** – 2026
