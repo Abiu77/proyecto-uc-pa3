@@ -54,14 +54,6 @@ Instala lo siguiente antes de empezar:
 - [Git](https://git-scm.com/)
 - (Opcional) [Postman](https://www.postman.com/) para probar los endpoints
 
-Verifica las versiones:
-
-```bash
-node -v
-npm -v
-psql --version
-git --version
-```
 
 ## Pasos para ejecutar el proyecto
 
